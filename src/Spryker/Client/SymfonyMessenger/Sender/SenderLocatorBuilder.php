@@ -13,6 +13,10 @@ use Symfony\Component\Messenger\Transport\Sender\SendersLocator;
 use Symfony\Component\Messenger\Transport\Sender\SendersLocatorInterface;
 use Symfony\Component\Messenger\Transport\TransportInterface;
 
+/**
+ * @SuppressWarnings(PHPMD.UndefinedVariable) PHPMD 2.x flags static property reads as undefined variables; fixed in PHPMD 3.x.
+ * @SuppressWarnings(PHPMD.UnusedLocalVariable)
+ */
 class SenderLocatorBuilder implements SenderLocatorBuilderInterface
 {
     /**

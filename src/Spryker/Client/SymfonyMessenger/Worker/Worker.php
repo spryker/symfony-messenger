@@ -38,6 +38,8 @@ use Throwable;
 
 /**
  * Symfony Worker class was extended to add more info on execute and do not hide errors on dispatch. Almost all file content was copied and the original class is used mostly to keep the same type.
+ *
+ * @SuppressWarnings(PHPMD.ShortVariable)
  */
 class Worker extends SymfonyWorker implements ErrorAwareWorkerInterface
 {
