@@ -47,6 +47,8 @@ class SymfonyMessengerDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Shared\SymfonyMessengerExtension\Dependency\Plugin\TransportFactoryProviderPluginInterface>
      */
     protected function getTransportFactoryProviderPlugins(): array
@@ -64,6 +66,8 @@ class SymfonyMessengerDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Shared\SymfonyMessengerExtension\Dependency\Plugin\MessageMappingProviderPluginInterface>
      */
     protected function getMessageMappingProviderPlugins(): array
@@ -81,6 +85,8 @@ class SymfonyMessengerDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Shared\SymfonyMessengerExtension\Dependency\Plugin\AvailableTransportProviderPluginInterface>
      */
     protected function getAvailableTransportProviderPlugins(): array
@@ -98,6 +104,8 @@ class SymfonyMessengerDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Shared\SymfonyMessengerExtension\Dependency\Plugin\AvailableTransportConfigProviderPluginInterface>
      */
     protected function getAvailableTransportConfigProviderPlugins(): array
@@ -115,6 +123,8 @@ class SymfonyMessengerDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Shared\SymfonyMessengerExtension\Dependency\Plugin\GroupAwareTransportsPluginInterface>
      */
     protected function getGroupAwareTransportsPlugins(): array
@@ -132,6 +142,8 @@ class SymfonyMessengerDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Shared\SymfonyMessengerExtension\Dependency\Plugin\TransportConsumeGuardPluginInterface>
      */
     protected function getTransportConsumeGuardPlugins(): array
