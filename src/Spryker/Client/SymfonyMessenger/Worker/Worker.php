@@ -7,6 +7,7 @@
 
 namespace Spryker\Client\SymfonyMessenger\Worker;
 
+use DateTimeImmutable;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Log\LoggerInterface;
 use SplObjectStorage;
@@ -152,7 +153,7 @@ class Worker extends SymfonyWorker implements ErrorAwareWorkerInterface
                     $output?->writeln(sprintf('Processed message %s from transport "%s".', $envelope->getMessage()::class, $transportName));
                     $this->eventDispatcher?->dispatch(new WorkerRunningEvent($this, false));
 
-                    if ($this->shouldStop) {
+                    if ($this->shouldStop || $this->isTimeLimitReached($start, $options)) {
                         break 2;
                     }
                 }
@@ -176,7 +177,7 @@ class Worker extends SymfonyWorker implements ErrorAwareWorkerInterface
             }
 
             //Added a non event driven time limit check to be able to stop the worker after a certain time.
-            if (isset($options['time-limit']) && ($this->clock->now()->getTimestamp() - $start->getTimestamp()) >= $options['time-limit']) {
+            if ($this->isTimeLimitReached($start, $options)) {
                 $output->writeln('Worker time limit of ' . $options['time-limit'] . ' seconds reached, stopping worker.');
                 $this->logger?->info('Worker time limit of {time_limit} seconds reached, stopping worker.', ['time_limit' => $options['time-limit']]);
 
@@ -190,6 +191,14 @@ class Worker extends SymfonyWorker implements ErrorAwareWorkerInterface
 
         $this->flush(true);
         $this->eventDispatcher?->dispatch(new WorkerStoppedEvent($this));
+    }
+
+    /**
+     * @param array<string, mixed> $options
+     */
+    protected function isTimeLimitReached(DateTimeImmutable $start, array $options): bool
+    {
+        return isset($options['time-limit']) && ($this->clock->now()->getTimestamp() - $start->getTimestamp()) >= $options['time-limit'];
     }
 
     public function hadErrors(): bool
